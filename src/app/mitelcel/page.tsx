@@ -1,4 +1,4 @@
-import { Header } from "@/components";
+import { Footer, Header } from "@/components";
 import "@/styles/globals.css";
 
 export default function NamePage() {
@@ -6,6 +6,7 @@ export default function NamePage() {
     <div>
       <Header />
       <h1>Hola, Mi Telcel!</h1>
+      <Footer />
     </div>
   );
 }
