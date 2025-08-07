@@ -1,16 +1,25 @@
+'use client';
+
+import { useState } from 'react';
+
 import { Logo } from './Logo';
-// import { Seeker } from './Seeker';
 import { UserInfo } from './UserInfo';
 import { Menu } from './Menu';
 
+
 export const Header = () => {
+    const [showMenu, setShowMenu] = useState<boolean>(false);
+
+    const toggleMenu = () => {
+      setShowMenu(!showMenu);
+    }
+
   return (
-    <header className="MtHeader">
+    <header className={`MtHeader ${showMenu ? 'open_menu' : ''}`}>
       <div className="MtHeader__container">
         <Logo />
-        <UserInfo />
-        {/* <Seeker/> */}
-        <Menu />
+        <UserInfo  />
+        <Menu toggleMenu={toggleMenu} />
       </div>
     </header>
   );
