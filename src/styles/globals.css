@@ -458,7 +458,7 @@ header, footer, nav, section, article, figure {
  *    This is used to achieve a sticky footer
  */
 html {
-  min-height: 100vh;
+  min-height: 100svh;
   /* 1 */
 }
 
@@ -468,7 +468,7 @@ html {
  *    This is used to achieve a sticky footer
  */
 body {
-  min-height: 100vh;
+  min-height: 100svh;
   /* 1 */
   display: flex;
   width: 100%;
@@ -495,7 +495,7 @@ body.modalOverlayBackdrop::after {
   right: 0;
   bottom: 0;
   width: 100%;
-  height: 100vh;
+  height: 100svh;
   background-color: #000000;
   opacity: 0.6;
   z-index: 9;
@@ -1074,7 +1074,7 @@ button {
   left: 0;
   top: 0;
   width: 100%;
-  height: 100vh;
+  height: 100svh;
   background-color: #000000;
   opacity: 0.6;
   z-index: 10000;
@@ -1094,7 +1094,7 @@ button {
   border-top-left-radius: var(--radius_s);
   border-top-right-radius: var(--radius_s);
   animation: growUp 0.6s ease-out;
-  max-height: 100vh;
+  max-height: 100svh;
   height: fit-content;
   bottom: 0;
   left: 0;
@@ -1140,12 +1140,12 @@ button {
   width: 100%;
 }
 .ActionSheetModal__body {
-  max-height: calc(100vh - 125px);
+  max-height: calc(100svh - 125px);
   overflow-y: auto;
 }
 @media (min-width: 768px) {
   .ActionSheetModal__body {
-    max-height: calc(80vh - 125px);
+    max-height: calc(80svh - 125px);
   }
 }
 .ActionSheetModal__body::-webkit-scrollbar {
@@ -2962,7 +2962,7 @@ button {
   z-index: 999;
   left: 0;
   top: 0;
-  width: 100%;
+  width: 100% !important;
   height: 100%;
   display: none;
   align-items: center;
@@ -3176,7 +3176,6 @@ button {
   min-height: 70px;
   max-width: 318px;
   width: 100%;
-  cursor: pointer;
   user-select: none;
   overflow-x: clip;
 }
@@ -3247,6 +3246,7 @@ button {
 .AssociatedAccountCard__card svg {
   fill: var(--c_icon_primary_active);
   color: var(--c_icon_primary_active);
+  cursor: pointer;
 }
 .AssociatedAccountCard__text {
   display: flex;
@@ -4176,6 +4176,24 @@ div.telcel-swipper-entertainment .card.card-entertainment {
   margin: auto;
 }
 
+.UpgradePromotionCard {
+  background-color: var(--c_backgrounds_midnight);
+  border: 1px solid var(--c_tools_divider);
+  padding: var(--spacing_sm);
+  border-radius: var(--spacing_sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing_xs);
+}
+.UpgradePromotionCard__tag {
+  font-size: 0.812rem;
+  font-weight: 600;
+  line-height: normal;
+  font-family: var(--font_primary);
+  padding: 2px var(--spacing_xs);
+  border-radius: var(--spacing_3xs);
+  width: fit-content;
+}
 /*------------------------------------*\ 
     #ORGANISMS 
 \*------------------------------------*/
@@ -5665,7 +5683,7 @@ footer {
 }
 @media (max-width: 767px) {
   .MtHeader__searchResults {
-    height: calc(100vh - 141px);
+    height: calc(100svh - 141px);
     overflow-y: scroll;
     top: 148px;
     border-radius: 0;
@@ -5849,7 +5867,7 @@ footer {
   .MtHeader.open_menu .MtHeader__navigation {
     left: 0;
     width: 100%;
-    height: calc(100vh - 60.5px);
+    height: calc(100svh - 60.5px);
     background-color: var(--c_backgrounds_mi_telcel);
     overflow: scroll;
     padding: 88px var(--spacing_sm) var(--spacing_lg);
@@ -5944,6 +5962,13 @@ footer {
 }
 .MtHeader.open_menu .MtHeader__navigationBottom .button__primary .iconSVG {
   display: none;
+}
+.MtHeader.open_menu .MtHeader__navigationBottom p {
+  font-size: 0.812rem;
+  font-weight: 600;
+  line-height: normal;
+  font-family: var(--font_primary);
+  text-align: center;
 }
 @media (min-width: 768px) {
   .MtHeader.open_menu .MtHeader__navigationBottom {
@@ -6090,6 +6115,30 @@ footer {
 
 /* FIN DE ORGANISMO FirstForm */
 /* INICIO DE ORGANISMO PlanPackageRechargeDetail */
+.PlanPackageRechargeDetail__itsForced {
+  margin-top: var(--spacing_sm);
+  padding: var(--spacing_sm) 0 0;
+  border-top: 1px solid var(--c_tools_divider);
+}
+.PlanPackageRechargeDetail__itsForced p {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: normal;
+  font-family: var(--font_primary);
+  color: var(--c_text_black_primary);
+  text-align: left;
+}
+.PlanPackageRechargeDetail__itsForced p a {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: normal;
+  font-family: var(--font_primary);
+  color: var(--c_text_primary_textlink);
+  text-decoration: none;
+}
+.PlanPackageRechargeDetail__itsForced p a:hover {
+  text-decoration: underline;
+}
 .PlanPackageRechargeDetail__section + .PlanPackageRechargeDetail__section {
   margin-top: var(--spacing_sm);
 }
@@ -6739,7 +6788,7 @@ footer {
   border-radius: var(--spacing_sm);
 }
 @media (min-width: 768px) {
-  .EditMail {
+  .EditMail__alignment {
     align-items: flex-start;
   }
 }
@@ -6769,11 +6818,6 @@ footer {
   color: var(--c_text_black_primary);
   text-align: center;
 }
-@media (min-width: 768px) {
-  .EditMail__title {
-    text-align: left;
-  }
-}
 .EditMail__subtitle {
   font-size: 1rem;
   font-weight: 400;
@@ -6781,11 +6825,6 @@ footer {
   font-family: var(--font_primary);
   color: var(--c_text_black_primary);
   text-align: center;
-}
-@media (min-width: 768px) {
-  .EditMail__subtitle {
-    text-align: left;
-  }
 }
 .EditMail__instructions {
   font-size: 1rem;
@@ -6795,22 +6834,44 @@ footer {
   color: var(--c_text_black_primary);
   text-align: left;
 }
-@media (min-width: 768px) {
-  .EditMail__instructions {
-    text-align: left;
-  }
-}
 .EditMail__inputContainer {
   width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing_lg);
 }
-.EditMail__inputContainer .button-container {
-  margin-top: var(--spacing_sm);
+.EditMail__inputContainer-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: normal;
+  font-family: var(--font_primary);
+  color: var(--c_text_black_primary);
+}
+.EditMail__inputContainer-description {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: normal;
+  font-family: var(--font_primary);
+  color: var(--c_text_black_primary);
+}
+.EditMail__inputContainer-description a {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: normal;
+  font-family: var(--font_primary);
+  color: var(--c_text_primary_textlink);
+  text-decoration: none;
+}
+.EditMail__inputContainer-description a:hover {
+  text-decoration: underline;
+}
+.EditMail__inputContainer .checkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing_lg);
 }
 .EditMail .control-wrapper {
   width: 100%;
-}
-.EditMail .control-wrapper:not(#containerBtn) {
-  margin-top: 14px;
 }
 .EditMail .control-wrapper:not(.InputMT) {
   max-width: 100%;
@@ -6945,6 +7006,148 @@ footer {
 }
 
 /* FIN DE ORGANISMO UpdatePassword */
+/* INICIO DE ORGANISMO UpdatePasswordProd */
+.UpdatePasswordProd {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing_sm);
+  background-color: var(--c_backgrounds_midnight);
+  border-radius: var(--spacing_sm);
+  align-items: center;
+  gap: 10px;
+}
+.UpdatePasswordProd .button-container {
+  margin-top: 14px !important;
+}
+.UpdatePasswordProd__container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing_lg);
+}
+@media (min-width: 768px) {
+  .UpdatePasswordProd__container {
+    flex-direction: row;
+  }
+}
+.UpdatePasswordProd__container-A {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing_lg);
+}
+@media (min-width: 768px) {
+  .UpdatePasswordProd__container-A {
+    align-items: flex-start;
+  }
+}
+.UpdatePasswordProd__container-B {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .UpdatePasswordProd__container-B {
+    margin-top: 78px;
+    justify-content: flex-start;
+  }
+}
+@media (min-width: 768px) {
+  .UpdatePasswordProd__container-B.extra-margin {
+    margin-top: 104px;
+  }
+}
+@media (min-width: 768px) {
+  .UpdatePasswordProd {
+    align-items: flex-start;
+  }
+}
+.UpdatePasswordProd__Inputs {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing_sm);
+}
+@media (min-width: 768px) {
+  .UpdatePasswordProd__Inputs {
+    flex-direction: row;
+  }
+}
+.UpdatePasswordProd__title {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: normal;
+  font-family: var(--font_primary);
+  text-align: center;
+  color: var(--c_text_black_primary);
+  margin-bottom: 8px;
+}
+.UpdatePasswordProd .control-wrapper {
+  width: 100%;
+}
+.UpdatePasswordProd .control-wrapper:not(#containerBtn) {
+  margin-top: 14px;
+}
+.UpdatePasswordProd .control-wrapper:not(.InputMT) {
+  max-width: 100%;
+}
+.UpdatePasswordProd__rules {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .UpdatePasswordProd__rules {
+    max-width: 472px;
+  }
+}
+.UpdatePasswordProd__rules p {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: normal;
+  font-family: var(--font_primary);
+  text-align: left;
+}
+.UpdatePasswordProd__notes {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .UpdatePasswordProd__notes {
+    max-width: 472px;
+  }
+}
+.UpdatePasswordProd__notes p {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: normal;
+  font-family: var(--font_primary);
+  text-align: left;
+  color: var(--c_text_textdisabled);
+}
+.UpdatePasswordProd__checklist {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: normal;
+  font-family: var(--font_primary);
+  padding: 0px 16px;
+  margin-left: var(--spacing_2xs);
+}
+.UpdatePasswordProd__checklist li.selected::marker {
+  display: none;
+}
+.UpdatePasswordProd__checklist li.selected::before {
+  content: url("/public/icons/done.svg");
+  position: absolute;
+  background: var(--c_backgrounds_midnight);
+  margin-left: -28px;
+}
+.UpdatePasswordProd__checklist li::marker {
+  font-size: 0.6rem;
+  margin-bottom: 4px;
+}
+
+/* FIN DE ORGANISMO UpdatePasswordProd */
 /* INICIO DE ORGANISMO CreateNIP */
 .CreateNIP {
   display: flex;
@@ -7091,13 +7294,7 @@ footer {
 }
 @media (min-width: 768px) {
   .ChangeNIP__container-B {
-    margin-top: 78px;
     justify-content: flex-start;
-  }
-}
-@media (min-width: 768px) {
-  .ChangeNIP__container-B.extra-margin {
-    margin-top: 104px;
   }
 }
 .ChangeNIP__Inputs {
@@ -8758,6 +8955,118 @@ footer {
 }
 
 /* FIN DE ORGANISMO SubscriptionsFlow */
+/* INICIO DE ORGANISMO CloseSessionModal */
+.CloseSessionModal {
+  border: none;
+  background: transparent;
+}
+.CloseSessionModal__backdrop {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  background-color: #000000;
+  opacity: 0.6;
+  z-index: 10000;
+}
+.CloseSessionModal__content {
+  z-index: 10001;
+  width: 100%;
+  position: fixed;
+  max-width: 428px;
+  background-color: var(--c_backgrounds_midnight);
+  padding: var(--spacing_sm);
+  display: flex;
+  max-height: 100svh;
+  height: fit-content;
+  left: 0;
+  right: 0;
+  border-radius: var(--radius_s);
+  margin: auto;
+}
+.CloseSessionModal__timer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing_sm);
+  width: 100%;
+  align-items: center;
+}
+.CloseSessionModal__spacer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing_2xs);
+}
+.CloseSessionModal__closed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing_sm);
+  align-items: center;
+}
+.CloseSessionModal__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: normal;
+  font-family: var(--font_primary);
+  color: var(--c_text_informative);
+  text-align: center;
+}
+.CloseSessionModal__counter {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: normal;
+  font-family: var(--font_primary);
+  color: var(--c_text_informative);
+  text-align: center;
+}
+.CloseSessionModal__text {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: normal;
+  font-family: var(--font_primary);
+  color: var(--c_text_black_primary);
+  text-align: center;
+}
+
+@keyframes growUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+/* FIN DE ORGANISMO CloseSessionModal */
+/* INICIO DE ORGANISMO DeactivateSubscriptionService */
+.deactivate__form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing_sm);
+}
+.deactivate__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: normal;
+  font-family: var(--font_primary);
+  color: var(--c_text_black_primary);
+}
+
+.deactivated_product-info {
+  display: none;
+}
+
+.deactivated_product .deactivated_product-info {
+  display: block;
+}
+.deactivated_product .PlanPackageRechargeDetail__details, .deactivated_product .buttonFake_baja {
+  display: none;
+}
+
+.PlanPackageRechargeDetail_manual {
+  margin-bottom: var(--spacing_sm);
+}
+
+/* FIN DE ORGANISMO DeactivateSubscriptionService */
 /*------------------------------------*\ 
     #TEMPLATES 
 \*------------------------------------*/
