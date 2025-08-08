@@ -1,0 +1,33 @@
+import { NextRequest, NextResponse } from 'next/server';
+
+interface paramsProps {
+  params: {
+    id: string,
+  }
+}
+export async function GET(request: NextRequest, {params}: paramsProps) {
+  const { id } = params; 
+
+  const users = [
+      {
+        id: 'abc-123',
+        telefono: '2213854074',
+        nombreLargo: 'Marco Andrés',
+        telefonoEspacios: '221 385 4074',
+        registrado: true,
+        perfil: 'AMIGO',
+        correo: 'marco.andres@orium.com',
+        region: '9',
+      }
+  ];
+
+  const user = users.find((user) => user.id === id );
+
+  if(user){
+     return NextResponse.json(user);
+  }else{
+     return NextResponse.json({ message: 'User not found' }, { status: 404 });
+  }
+
+}
+
