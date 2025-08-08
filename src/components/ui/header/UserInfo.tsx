@@ -1,6 +1,19 @@
 import { ShowArrow } from '@/components/icons';
 
-export const UserInfo = () => {
+interface props{
+  userInfo: {
+    telefono: string,
+    nombre: string,
+    nombreLargo: string,
+    telefonoEspacios: string,
+    registrado: boolean,
+    perfil: string,
+    correo: string,
+    region: string,
+  }
+}
+
+export const UserInfo = ({userInfo}: props) => {
   return (
     <div className="MtHeader__infoUser">
       <button
@@ -10,11 +23,11 @@ export const UserInfo = () => {
         id="accountAsociated"
       >
         <div className="MtHeader__user">
-          <p className="MtHeader__userName">¡Hola, Karen!</p>
+          <p className="MtHeader__userName">¡Hola, {userInfo.nombre}!</p>
           <span className="MtHeader__userLine"></span>
           <div className="MtHeader__userNumber">
             <div>
-              <p>55 1234 5678</p>
+              <p>{userInfo.telefonoEspacios}</p>
             </div>
 
             <ShowArrow />

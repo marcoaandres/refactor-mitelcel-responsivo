@@ -10,8 +10,9 @@ export async function GET(request: NextRequest, {params}: paramsProps) {
 
   const users = [
       {
-        id: 'abc-123',
+        id: 'UUID-ABC-1',
         telefono: '2213854074',
+        nombre: 'Marco',
         nombreLargo: 'Marco Andrés',
         telefonoEspacios: '221 385 4074',
         registrado: true,
