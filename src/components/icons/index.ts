@@ -16,3 +16,4 @@ export * from './footer/WebAccess';
 export * from './header/ExitArrow';
 
 export * from './ShowArrow';
+export * from './Update';
