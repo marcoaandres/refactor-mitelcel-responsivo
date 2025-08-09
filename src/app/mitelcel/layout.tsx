@@ -1,6 +1,7 @@
 import { Footer, Header, Updater } from "@/components";
 
 import "@/styles/globals.css";
+import "@/styles/fixes.css";
 
 export default async function Layout({ children}: { children: React.ReactNode }) {
 const API_URL = process.env.API_URL;

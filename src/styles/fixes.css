@@ -1,0 +1,19 @@
+.ConsumptionCard__GraphContainer {
+    overflow: hidden;
+}
+.ConsumptionCard__Graph {
+    max-height: 107px;
+}
+.ConsumptionCard .InfoGraphicData_graphic-percentageStart {
+    left: 0;
+    top: 50%;
+    z-index: 1;
+}
+.ConsumptionCard .InfoGraphicData_graphic-percentageEnd {
+    right: -10px;
+    top: 50%;
+    z-index: 1;
+}
+.ConsumptionCard .InfoGraphicData_graphic-text {
+     top: 40px;
+}

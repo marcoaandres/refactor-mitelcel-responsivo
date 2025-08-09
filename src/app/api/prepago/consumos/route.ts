@@ -10,7 +10,7 @@ export async function GET() {
             "clave": "PA150",
             "nombreProducto": "Paquete Amigo Sin Limite 150",
             "mbTotales": 2560.0,
-            "mbUsados": 1007.0,
+            "mbUsados": 1024.0,
             "unidadMbUsados": null,
             "mbDisponibles": 1552.9951171875,
             "unidad": null,

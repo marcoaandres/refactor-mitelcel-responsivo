@@ -1,0 +1,16 @@
+.CircularProgressbar .CircularProgressbar-path {
+  stroke: rgb(140, 193, 75);
+}
+.CircularProgressbar-trail {
+  stroke: gray;
+}
+.CircularProgressbar .CircularProgressbar-text {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "source-sans-pro", "sans-serif";
+    fill: #00529b;
+}
+.CircularProgressbar-background {
+  fill: green;
+}
