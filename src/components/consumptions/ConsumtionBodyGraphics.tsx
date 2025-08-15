@@ -14,6 +14,18 @@ interface Props{
 export const ConsumtionBodyGraphics = ({consumo}: Props) => {
   const { mbTotales, mbUsados, porcentajeConsumido } = consumo;
   const consumtionPercent = (100 - porcentajeConsumido);
+  const availableData = mbTotales - mbUsados;
+  const graphicFill = parseFloat(String(consumtionPercent));
+  console.log({graphicFill})
+  let graphicFillColor;
+
+  if(graphicFill > 66 ){
+    graphicFillColor = "green";
+  }else if(graphicFill <= 66 && graphicFill > 32){
+    graphicFillColor = "yellow";
+  }else{
+    graphicFillColor = "red";
+  }
 
   return (
     <div className="ConsumptionCard__hasGraph">
@@ -30,12 +42,11 @@ export const ConsumtionBodyGraphics = ({consumo}: Props) => {
         <div
             className="ConsumptionCard__GraphContainer"
         >
-            <div className="ConsumptionCard__Graph" id="DDMRCEP5HP-graph">
+            <div className={`ConsumptionCard__Graph ConsumptionCard__Graph-${graphicFillColor} `} id="">
               <CircularProgressbarWithChildren
                 value={consumtionPercent}
                 strokeWidth={10}
                 circleRatio={0.5}
-                
                 styles={buildStyles({
                   strokeLinecap: "butt",
                   rotation: 0.75,
@@ -43,7 +54,7 @@ export const ConsumtionBodyGraphics = ({consumo}: Props) => {
               >
                 <div className="InfoGraphicData_graphic-text">
                   <p className="InfoGraphicData_graphic-text__title">Te quedan</p>
-                  <p className="InfoGraphicData_graphic-text__dataAvailable">3 GB</p>
+                  <p className="InfoGraphicData_graphic-text__dataAvailable">{parseConsumoGb(availableData)}</p>
                 </div>
                 <p className="InfoGraphicData_graphic-percentageStart">0%</p>
                 <p className="InfoGraphicData_graphic-percentageEnd">100%</p>

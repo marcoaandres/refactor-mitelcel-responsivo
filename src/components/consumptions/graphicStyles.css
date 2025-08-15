@@ -1,5 +1,11 @@
-.CircularProgressbar .CircularProgressbar-path {
-  stroke: rgb(140, 193, 75);
+.ConsumptionCard__Graph-green .CircularProgressbar .CircularProgressbar-path{
+  stroke: #8CC14B;
+}
+.ConsumptionCard__Graph-yellow .CircularProgressbar .CircularProgressbar-path{
+  stroke: #FFCB31;
+}
+.ConsumptionCard__Graph-red .CircularProgressbar .CircularProgressbar-path{
+  stroke: #E33B4D;
 }
 .CircularProgressbar-trail {
   stroke: gray;

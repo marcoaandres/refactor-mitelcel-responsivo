@@ -87,7 +87,7 @@ export async function GET() {
     if(consumption){
         return NextResponse.json(consumption);
     }else{
-        return NextResponse.json({ message: 'onsumption not found' }, { status: 404 });
+        return NextResponse.json({ message: 'Consumption not found' }, { status: 404 });
     }
 
 }

@@ -1,15 +1,21 @@
 export interface Consumption {
     consumos:                Consumo[];
+    historialCompartido?:     null;
+    planIlimitadoInternet?:   boolean;
+    fechaConsulta?:           string;
+    internetSinFrontera?:     InternetSinFrontera;
+    internetCompartido?:      InternetCompartido;
     tieneFacebookTwitter:    boolean;
     mbUsadosFacebookTwitter: number;
     tieneWhatsapp:           boolean;
     mbUsadosWhatsapp:        number;
-    tieneClaroMusica:        boolean;
-    mbUsadosClaroMusica:     number;
+    tieneClaroMusica?:        boolean;
+    mbUsadosClaroMusica?:     number;
     paqueteRecomendado:      PaqueteRecomendado;
     paqueteRecomendadoExtra: PaqueteRecomendado;
     sumatoria:               Sumatoria;
     fechaActualizacion:      string;
+    consumoPlan?:             ConsumoPlan;
 }
 
 export interface Consumo {
@@ -49,7 +55,39 @@ export interface Consumo {
     nombreOferta:            string;
 }
 
+export interface InternetSinFrontera {
+    puedeCancelar:           boolean;
+    clave:                   null;
+    detalles:                null;
+    packageActive:           boolean;
+}
+
+export interface InternetCompartido {
+    paqueteActivo: boolean;
+    master: boolean;
+    sharedPercentage: number;
+    puedeCancelar: boolean;
+    consumoMaster: null;
+    consumoBeneficiario: null;
+    beneficiarios: null[];
+    puedeAdministrarBeneficiarios: boolean;
+    mbCompartidos: null;
+}
+
 export interface PaqueteRecomendado {
+    clave:            null | string;
+    datosIncluidos:   null | string;
+    descripcion:      null | string;
+    mostrarBanner:    boolean;
+    nombre:           null | string;
+    nombreOferta:     null | string;
+    precio:           number | null;
+    condicionesDeUso: null | string;
+    url?:              null | string;
+    vigencia:         null | string;
+}
+
+export interface PaqueteRecomendadoExtra {
     clave:            null | string;
     datosIncluidos:   null | string;
     descripcion:      null | string;
@@ -69,4 +107,13 @@ export interface Sumatoria {
     mbDisponibles:   number;
     mbIncluidos:     number;
     mbUsados:        number;
+}
+
+export interface ConsumoPlan {
+    datosIncluidos:         string;
+    datosDisponibles:       string;
+    fechaFinPlan:           string;
+    paquetesPromo:          null;
+    datosPromoIncluidos:    string;
+    redesIncluidas:         string[];
 }

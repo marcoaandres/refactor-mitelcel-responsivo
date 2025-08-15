@@ -1,6 +1,9 @@
 import { Card, ConsumtionBody, CtaLink, CtaModal } from "@/components";
 import { Balance, Consumption, Schema } from "@/interfaces";
 
+import { Swiper, SwiperSlide } from 'swiper/react';
+import 'swiper/css';
+
 export default async function NamePage() {
 
   const API_URL = process.env.API_URL;
@@ -11,16 +14,24 @@ export default async function NamePage() {
   const balance: Balance = await fetch(`${API_URL}/prepago/saldo`)
   .then(resp => resp.json());
 
-  const consumption: Consumption = await fetch(`${API_URL}/prepago/consumos`)
+  const consumption: Consumption = await fetch(`${API_URL}/pospago/consumos`)
   .then(resp => resp.json());
 
   const {consumos} = consumption;
-  console.log(consumos)
 
   const currentConsumption = consumos.filter((consumo) => consumo.tipoPaquete === "INCLUIDOPOST" || consumo.tipoPaquete =="PROMOCLAROPAY");
 
+  const setCurrentConsumption = currentConsumption.map( consumption => ({
+    ...consumption,
+    nombreOferta: "Datos Promocionales"
+  }));
+
   const additionalPackages = consumos.filter((consumo) => consumo.tipoPaquete === 'SINLIMITE' || consumo.tipoPaquete === 'PORTIEMPO' || consumo.tipoPaquete === 'AMIGO' || consumo.tipoPaquete === "MASMEGASADICIONAL" || consumo.tipoPaquete === "MASDATOSAPPS" || consumo.tipoPaquete === "NOCHESSINLIMITE" || consumo.tipoPaquete === "ENTUCASA" || consumo.tipoPaquete === "CLAROMUSICAILIMITADO" || consumo.tipoPaquete.includes("ROAMING") || consumo.tipoPaquete == "AMIGOCONTIGO");
 
+  const setAdditionalPackages = additionalPackages.map( product => ({
+    ...product,
+    nombreOferta: (product.tipoPaquete === "MASDATOSAPPS") ? "Más Datos Apps" : "Datos Promocionales"
+  }))
   return (
     <>
       <section>
@@ -67,19 +78,19 @@ export default async function NamePage() {
         </Card>
       </section>
 
-      <section className="ConsumptionSection">
+      <section className="ConsumptionSection">   
         {
-          currentConsumption.length > 0 &&
+          setCurrentConsumption.length > 0 &&
           <section className="ContainerConsumptions">
             <p className="section-title ">Mis paquetes adicionales</p>
             {
-              currentConsumption.map((consumo, i) =>(
+              setCurrentConsumption.map((consumo, i) =>(
                 <div className="ConsumptionCard" key={`${consumo.clave}-${i}`}>
                 <div className="ConsumptionCard__name">
                   <p className="ConsumptionCard__title">{consumo.nombreProducto}</p>
                 </div>
 
-                <ConsumtionBody consumo={consumo} position="left"/>
+                <ConsumtionBody consumo={consumo}/>
 
                 <div className="ConsumptionCard__bottom">
                   <p className="ConsumptionCard__legend">
@@ -90,20 +101,19 @@ export default async function NamePage() {
               ))
             }
         </section>
-        }
-        
+        }   
         {
-          additionalPackages.length > 0 &&
+          setAdditionalPackages.length > 0 &&
           <section className="ContainerConsumptions">
             <p className="section-title ">Mis paquetes adicionales</p>
             {
-              additionalPackages.map((consumo, i) =>(
+              setAdditionalPackages.map((consumo, i) =>(
                 <div className="ConsumptionCard" key={`${consumo.clave}-${i}`}>
                 <div className="ConsumptionCard__name">
                   <p className="ConsumptionCard__title">{consumo.nombreProducto}</p>
                 </div>
 
-                <ConsumtionBody consumo={consumo} position="left"/>
+                <ConsumtionBody consumo={consumo}/>
 
                 <div className="ConsumptionCard__bottom">
                   <p className="ConsumptionCard__legend">
@@ -114,10 +124,7 @@ export default async function NamePage() {
               ))
             }
         </section>
-        }
-
-        
-
+        } 
       </section>
     </>
   );

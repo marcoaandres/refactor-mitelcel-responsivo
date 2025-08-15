@@ -4,11 +4,10 @@ import { ConsumtionBodySimple } from './ConsumtionBodySimple';
 
 interface Props{
   consumo: Consumo;
-  position: string;
 }
 
-export const ConsumtionBody = ({consumo, position}: Props) => {
-    if(position == "left"){
+export const ConsumtionBody = ({consumo}: Props) => {
+    if(consumo.tipoPaquete != "NOCHESSINLIMITE"){
         return <ConsumtionBodyGraphics consumo={consumo} />
     }else{
         return <ConsumtionBodySimple consumo={consumo}/>
