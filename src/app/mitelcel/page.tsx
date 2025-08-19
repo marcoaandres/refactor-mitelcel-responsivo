@@ -1,5 +1,5 @@
-import { Card, ConsumptionCard, CtaLink, CtaModal } from "@/components";
-import { Balance, Consumption, Schema } from "@/interfaces";
+import { Card, ConsumptionCard, CtaLink, CtaModal, EquipmentCarousel } from "@/components";
+import { Balance, Consumption, Schema, Equipments } from "@/interfaces";
 
 
 export default async function NamePage() {
@@ -16,6 +16,11 @@ export default async function NamePage() {
   .then(resp => resp.json());
 
   const {consumos} = consumption;
+
+  const equipments: Equipments = await fetch(`${API_URL}/carruselEquipos/equipo`)
+  .then(resp => resp.json());
+
+  const {equipos} = equipments;
 
   const currentConsumption = consumos.filter((consumo) => consumo.tipoPaquete === "INCLUIDOPOST" || consumo.tipoPaquete =="PROMOCLAROPAY");
 
@@ -99,6 +104,20 @@ export default async function NamePage() {
             }
         </section>
         } 
+      </section>
+
+      <section id="carruselEquiposContainer" className="DeviceCarouselContainer">
+        <div id="carruselEquiposTitulo">
+          <p className="section-title">Tienda en Línea</p>
+        </div>
+        <div className="swipper telcel-swipper-products">
+          {
+          equipos.length > 0 &&
+          <EquipmentCarousel equipments={equipos} />
+        }
+        </div>
+        
+
       </section>
     </>
   );
