@@ -1,8 +1,6 @@
-import { Card, ConsumtionBody, CtaLink, CtaModal } from "@/components";
+import { Card, ConsumptionCard, CtaLink, CtaModal } from "@/components";
 import { Balance, Consumption, Schema } from "@/interfaces";
 
-import { Swiper, SwiperSlide } from 'swiper/react';
-import 'swiper/css';
 
 export default async function NamePage() {
 
@@ -85,19 +83,7 @@ export default async function NamePage() {
             <p className="section-title ">Mis paquetes adicionales</p>
             {
               setCurrentConsumption.map((consumo, i) =>(
-                <div className="ConsumptionCard" key={`${consumo.clave}-${i}`}>
-                <div className="ConsumptionCard__name">
-                  <p className="ConsumptionCard__title">{consumo.nombreProducto}</p>
-                </div>
-
-                <ConsumtionBody consumo={consumo}/>
-
-                <div className="ConsumptionCard__bottom">
-                  <p className="ConsumptionCard__legend">
-                    Faltan <strong>12 días</strong> para que venza tu paquete
-                  </p>
-                </div>
-              </div>
+                <ConsumptionCard consumo={consumo} key={`consumtion-card-1-${i}`} />
               ))
             }
         </section>
@@ -108,19 +94,7 @@ export default async function NamePage() {
             <p className="section-title ">Mis paquetes adicionales</p>
             {
               setAdditionalPackages.map((consumo, i) =>(
-                <div className="ConsumptionCard" key={`${consumo.clave}-${i}`}>
-                <div className="ConsumptionCard__name">
-                  <p className="ConsumptionCard__title">{consumo.nombreProducto}</p>
-                </div>
-
-                <ConsumtionBody consumo={consumo}/>
-
-                <div className="ConsumptionCard__bottom">
-                  <p className="ConsumptionCard__legend">
-                    Faltan <strong>12 días</strong> para que venza tu paquete
-                  </p>
-                </div>
-              </div>
+                <ConsumptionCard consumo={consumo} key={`consumtion-card-2-${i}`}/>
               ))
             }
         </section>

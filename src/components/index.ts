@@ -1,4 +1,5 @@
 export * from './ui';
 export * from './common';
 
-export * from './consumptions/ConsumtionBody';
+export * from './consumptions';
+
