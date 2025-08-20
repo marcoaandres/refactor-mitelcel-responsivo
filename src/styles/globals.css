@@ -2424,9 +2424,7 @@ button {
     width: 100%;
     max-width: 704px;
   }
-  .ConsumptionSection .ConsumptionCard {
-    height: calc(100% - 68px);
-  }
+  
 }
 @media (min-width: 1025px) {
   .ConsumptionSection.hasChips .ConsumptionCard {
@@ -2807,7 +2805,7 @@ button {
   overflow: hidden;
 }
 .ChipsSwiper__container .ChipsSwiper__slide {
-  width: auto;
+  width: fit-content!important;
   display: flex;
   max-width: 100vw;
   height: unset;

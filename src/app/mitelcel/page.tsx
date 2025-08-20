@@ -1,4 +1,4 @@
-import { Card, ConsumptionCard, CtaLink, CtaModal, EquipmentCarousel } from "@/components";
+import { Card, ConsumptionCard, ConsumtionCarousel, CtaLink, CtaModal, EquipmentCarousel } from "@/components";
 import { Balance, Consumption, Schema, Equipments } from "@/interfaces";
 
 
@@ -83,7 +83,7 @@ export default async function NamePage() {
 
       <section className="ConsumptionSection">   
         {
-          setCurrentConsumption.length > 0 &&
+          setCurrentConsumption.length == 1 &&
           <section className="ContainerConsumptions">
             <p className="section-title ">Mis paquetes adicionales</p>
             {
@@ -94,7 +94,17 @@ export default async function NamePage() {
         </section>
         }   
         {
-          setAdditionalPackages.length > 0 &&
+          setCurrentConsumption.length > 1 &&
+          <section className="ContainerConsumptions SwiperConsumptionGraphic">
+            <p className="section-title ">Mis paquetes adicionales</p>
+            {
+              <ConsumtionCarousel consumos={setCurrentConsumption} />
+            }
+        </section>
+        }
+
+        {
+          setAdditionalPackages.length == 1 &&
           <section className="ContainerConsumptions">
             <p className="section-title ">Mis paquetes adicionales</p>
             {
@@ -104,6 +114,15 @@ export default async function NamePage() {
             }
         </section>
         } 
+        {
+          setAdditionalPackages.length > 1 &&
+          <section className="ContainerConsumptions SwiperConsumptionGraphic">
+            <p className="section-title">Mis paquetes adicionales</p>
+            {
+              <ConsumtionCarousel consumos={setAdditionalPackages} />
+            }
+        </section>
+        }
       </section>
 
       <section id="carruselEquiposContainer" className="DeviceCarouselContainer">
