@@ -1,5 +1,5 @@
-import { Card, ConsumptionCard, ConsumtionCarousel, CtaLink, CtaModal, EquipmentCarousel } from "@/components";
-import { Balance, Consumption, Schema, Equipments } from "@/interfaces";
+import { ConsumptionCard, ConsumtionCarousel, EquipmentCarousel, PaymentInfo } from "@/components";
+import { Balance, Consumption, Schema, Equipments, Detail } from "@/interfaces";
 
 
 export default async function NamePage() {
@@ -10,6 +10,9 @@ export default async function NamePage() {
   .then(resp => resp.json());
 
   const balance: Balance = await fetch(`${API_URL}/prepago/saldo`)
+  .then(resp => resp.json());
+
+  const paymentDetail: Detail = await fetch(`${API_URL}/pospago/plan/detalle`)
   .then(resp => resp.json());
 
   const consumption: Consumption = await fetch(`${API_URL}/pospago/consumos`)
@@ -37,49 +40,7 @@ export default async function NamePage() {
   }))
   return (
     <>
-      <section>
-        <Card>
-          <div className="PaymentInfo__head">
-            <span className="PaymentInfo__type">Mi plan:</span>
-            <p className="PaymentInfo__head_title">{chargeSchema.esquemaActual}</p>
-            <CtaModal title="Mostrar detalles" />
-          </div>
-
-          <div className="PaymentInfo__bill">
-            <ul>
-              <li className="PaymentInfo__item_titleAmount">
-                <span className="PaymentInfo__title">Saldo Amigo:</span>
-                <span className="PaymentInfo__item_value PaymentInfo__item_valueAmount">
-                  ${balance.saldoDTO.saldoAmigo}
-                </span>
-              </li>
-              <li className="">
-                <span className="PaymentInfo__title">Vencimiento:</span>
-                <span className="PaymentInfo__item_value">{balance.saldoDTO.vigencia}</span>
-              </li>
-            </ul>
-            <CtaLink href="#" title="Pagar" />
-          </div>
-
-          {/* <div className="PaymentInfo__bill">
-            <ul>
-              <li className="PaymentInfo__item_titleAmount">
-                <span className="PaymentInfo__title">Saldo mix:</span>
-                <span className="PaymentInfo__item_value PaymentInfo__item_valueAmount">
-                  $5.00
-                </span>
-              </li>
-              <li className="">
-                <span className="PaymentInfo__title">Vencimiento:</span>
-                <span className="PaymentInfo__item_value">
-                  20 de noviembre del 2025
-                </span>
-              </li>
-            </ul>
-            <CtaModal title="Mostrar otros saldos" />
-          </div> */}
-        </Card>
-      </section>
+      <PaymentInfo data={ {chargeSchema, balance, paymentDetail, consumption} } />
 
       <section className="ConsumptionSection">   
         {

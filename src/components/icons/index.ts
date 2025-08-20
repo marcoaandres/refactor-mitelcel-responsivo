@@ -17,3 +17,5 @@ export * from './header/ExitArrow';
 
 export * from './ShowArrow';
 export * from './Update';
+
+export * from './common';
