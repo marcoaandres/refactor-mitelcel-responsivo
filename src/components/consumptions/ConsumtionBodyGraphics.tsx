@@ -16,7 +16,6 @@ export const ConsumtionBodyGraphics = ({consumo}: Props) => {
   const consumtionPercent = (100 - porcentajeConsumido);
   const availableData = mbTotales - mbUsados;
   const graphicFill = parseFloat(String(consumtionPercent));
-  console.log({graphicFill})
   let graphicFillColor;
 
   if(graphicFill > 66 ){

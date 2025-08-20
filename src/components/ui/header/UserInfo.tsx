@@ -30,7 +30,7 @@ export const UserInfo = ({userInfo}: props) => {
               <p>{userInfo.telefonoEspacios}</p>
             </div>
 
-            <ShowArrow />
+            {/* <ShowArrow /> */}
           </div>
         </div>
       </button>

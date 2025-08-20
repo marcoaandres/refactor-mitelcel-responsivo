@@ -17,3 +17,9 @@
 .ConsumptionCard .InfoGraphicData_graphic-text {
      top: 40px;
 }
+
+
+.MtHeader__accountAsociated:hover {
+    text-decoration: none;
+    cursor: default;
+}
