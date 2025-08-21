@@ -6,7 +6,7 @@ interface paramsProps {
   }
 }
 export async function GET(request: NextRequest, {params}: paramsProps) {
-  const { id } = params; 
+  const { id } = await params; 
 
   const users = [
       {
