@@ -1,0 +1,7 @@
+<svg id="icon_left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <g id="envolvente" fill="rgba(255,255,255,0)" stroke="rgba(112,112,112,0)" stroke-width="0.2" opacity="0">
+    <rect width="24" height="24" stroke="none"/>
+    <rect x="0.1" y="0.1" width="23.8" height="23.8" fill="none"/>
+  </g>
+  <path id="Icon" d="M11.789,5.711l-5.3-5.5a.674.674,0,0,0-.979,0l-5.3,5.5a.788.788,0,0,0,0,1.075A.681.681,0,0,0,.7,7a.678.678,0,0,0,.489-.214L6,1.794l4.811,4.995a.686.686,0,0,0,.977,0,.788.788,0,0,0,0-1.075" transform="translate(8 18) rotate(-90)" fill="#0071D1"/>
+</svg>
