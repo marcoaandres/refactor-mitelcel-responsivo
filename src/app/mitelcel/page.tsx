@@ -6,6 +6,10 @@ export default async function NamePage() {
 
   const API_URL = process.env.API_URL;
 
+  if(!API_URL){
+    return null;
+  }
+
   const chargeSchema: Schema = await fetch(`${API_URL}/schema`)
   .then(resp => resp.json());
 
