@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 interface paramsProps {
-  params: {
-    id: string,
-  }
+  params: Promise<{ id: string }>;
 }
 export async function GET(request: NextRequest, {params}: paramsProps) {
-  const { id } = params; 
+  const { id } = await params; 
 
   const users = [
       {

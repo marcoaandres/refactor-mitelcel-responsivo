@@ -1,4 +1,3 @@
-import { ShowArrow } from '@/components/icons';
 
 interface props{
   userInfo: {
